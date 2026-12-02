@@ -1,20 +1,22 @@
 <app-task-filter></app-task-filter>
 
-<div>
+<div class="container">
     <h2>A fazer</h2>
     <ul>
+        @for (task of tasks; track task.id) {
         <li>
-            <input type="checkbox" name="completed" />
-            <a>Tarefa A</a>
-            <div>
-                <button>x</button>
+            <input type="checkbox" (change)="updateTask()" [(ngModel)]="task.completed" name="completed" />
+            <a [routerLink]="['/taskdetails', task.id]" [ngClass]="task.completed ? 'task-completed' : '' " >{{ task.name }}</a>
+            <div class="button-box">
+                <button (click)="removeTask(task)">x</button>
             </div>
         </li>
+    }
     </ul>
-    <form>
+    <form (ngSubmit)="addTask()" #taskForm="ngForm">
 
-        <input type="text" name="newTask" placeholder="Adicionar Tarefa"/>
-        <button type="submit">+</button>
+        <input type="text" [(ngModel)]="newTask.name" name="newTask" placeholder="Adicionar Tarefa" required/>
+        <button type="submit" [disabled]="!taskForm.form.valid">+</button>
 
     </form>
 

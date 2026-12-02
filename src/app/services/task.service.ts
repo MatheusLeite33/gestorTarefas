@@ -24,6 +24,10 @@ getById(id: number): Task | undefined {
 
 addTask(task: Task): void {
 //adiciona uma nova tarefa ao array de tarefas
+
+    task.id = this.tasks.length + 1;
+    //atribui um id à nova tarefa com base no tamanho do array de tarefas
+
     this.tasks.push(task);
     //atualiza a lista de tarefas no localStorage do navegador
 
