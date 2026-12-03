@@ -1,4 +1,4 @@
-<app-task-filter></app-task-filter>
+<app-task-filter (taskFilter)="filterTasks($event)"></app-task-filter>
 
 <div class="container">
     <h2>A fazer</h2>
@@ -6,7 +6,7 @@
         @for (task of tasks; track task.id) {
         <li>
             <input type="checkbox" (change)="updateTask()" [(ngModel)]="task.completed" name="completed" />
-            <a [routerLink]="['/taskdetails', task.id]" [ngClass]="task.completed ? 'task-completed' : '' " >{{ task.name }}</a>
+            <a [routerLink]="['/taskDetails', task.id]" [ngClass]="task.completed ? 'task-completed' : '' " >{{ task.name }}</a>
             <div class="button-box">
                 <button (click)="removeTask(task)">x</button>
             </div>
